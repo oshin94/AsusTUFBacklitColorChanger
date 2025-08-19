@@ -1,7 +1,7 @@
 # AuraKB Setup
 
 GUI application to change backlight keyboard color and mode of ASUS TUF laptops in Linux (Ubuntu).
-Works on ASUS TUS FX505DT. Need to test for other devices. UI needs major updates, for now it just works.
+Works on ASUS TUF series. GUI needs major updates, for now it just works.
 Build using pyinstaller.
 
 This provides comprehensive guide on building this yourself and using as a normal GUI app,
@@ -11,21 +11,20 @@ The guide is tested on Linux Mint Cinnamon.
 
 ## Build
 
-Activate Python venv and run:
+Activate Python venv and install:
 ```bash
 pip install pyinstaller
 ```
 
-Build the scipt
+Build either of two scripts - GUI (`gui.py`) or terminal version (`tui.py`) (`python3-tk` is only required for GUI):
 ```bash
 sudo apt install python3-tk
-./build.sh aurakb.py
+./build.sh gui.py
 sudo mkdir -p /opt/aurakb-backlit
-sudo cp dist/aurakb /opt/aurakb-backlit/aurakb
+sudo cp dist/gui /opt/aurakb-backlit/aurakb
 ```
 
-Build Ncurses in the same way if you need. Ncurses version does not require special
-installation aside from moving it to any executable path or alias creation.
+Rename the package as you wish not to interrupt with other utilities.
 
 ## Installation
 
