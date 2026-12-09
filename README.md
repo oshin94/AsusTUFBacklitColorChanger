@@ -1,14 +1,44 @@
-# AsusTUFBacklitColorChanger
+# AuraKB Setup
+
 GUI application to change backlight keyboard color and mode of ASUS TUF laptops in Linux (Ubuntu).
-Works on ASUS TUS FX505DT. Need to test for other devices. UI needs major updates, for now it just works.
+Works on ASUS TUF series. GUI needs major updates, for now it just works.
 Build using pyinstaller.
 
----
+This provides comprehensive guide on building this yourself and using as a normal GUI app,
+for example, to launch this on common Fn+F4 shortcut on Asus TUF.
 
-The [@suobset](https://github.com/suobset) fork includes a better version of the same backend logic, just with a TUI that runs without any external depedencies. 
+The guide is tested on Linux Mint Cinnamon.
 
-Pro tip: Map the Copilot/Armoury Crate buttons to launch the TUI :)
+## Build
 
-<img width="706" height="533" alt="image" src="https://github.com/user-attachments/assets/3bb1ec3d-ecaf-432a-a9c3-19f7536a3f5e" />
+Activate Python venv and install:
+```bash
+pip install pyinstaller
+```
 
-<img width="706" height="569" alt="image" src="https://github.com/user-attachments/assets/f1f571b9-3868-437c-a701-48a789c130a5" />
+Build either of two scripts - GUI (`gui.py`) or terminal version (`tui.py`) (`python3-tk` is only required for GUI):
+```bash
+sudo apt install python3-tk
+./build.sh gui.py
+sudo mkdir -p /opt/aurakb-backlit
+sudo cp dist/gui /opt/aurakb-backlit/aurakb
+```
+
+Rename the package as you wish not to interrupt with other utilities.
+
+## Installation
+
+Put the respective script into `/opt/aurakb-backlit/aurakb-wrapper.sh`.
+This wrapper allows to run from GUI.
+
+A policy should be created to run this app in GUI, otherwise it might fail silently.
+For debug purposes, try executing `aurakb-wrapper.sh` directly from terminal. Do:
+```bash
+sudo cp com.aurakb.policy /usr/share/polkit-1/actions/
+```
+
+Now, in keyboard shortcuts just specity command:
+`/opt/aurakb-backlit/aurakb-wrapper.sh`
+
+Bonus: also create `alias aurakb='sudo /opt/aurakb-backlit/aurakb-tui'` in your .bashrc
+to run Ncurses version from the terminal.

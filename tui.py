@@ -31,11 +31,10 @@ def rgb_to_xterm(r, g, b):
 def edit_color(stdscr, initial_color):
     """
     Provides a TUI for interactively editing an RGB color with sliders.
-
+    
     Args:
         stdscr: The standard screen object provided by curses.
         initial_color: A list [r, g, b] with the starting color.
-
     Returns:
         A list [r, g, b] with the final selected color.
     """
@@ -174,12 +173,12 @@ def main(stdscr):
                 mode_val = list(modes.values())[current_mode_idx]
                 speed_val = list(speeds.values())[current_speed_idx]
                 r, g, b = selected_color
-                
+
                 bash_command = f'echo "1 {mode_val} {r} {g} {b} {speed_val}" | tee {path}'
                 try:
                     process = subprocess.Popen(['pkexec', 'bash', '-c', bash_command], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
                     stdout, stderr = process.communicate()
-                    
+
                     stdscr.clear()
                     if process.returncode == 0:
                         stdscr.addstr(2, 2, "Success! Keyboard backlight updated.")
@@ -200,4 +199,4 @@ if __name__ == "__main__":
         curses.wrapper(main)
     except curses.error as e:
         print(f"Curses error: {e}")
-        print("This might happen if your terminal doesn't support colors or certain features.")
+        print("This might happen if your terminal doesn't support colors or certain features.") 
