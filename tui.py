@@ -1,5 +1,7 @@
 import curses
 import subprocess
+import sys
+import math
 
 def check_admin():
     """Checks for administrative privileges."""
@@ -29,6 +31,7 @@ def rgb_to_xterm(r, g, b):
 def edit_color(stdscr, initial_color):
     """
     Provides a TUI for interactively editing an RGB color with sliders.
+    
     Args:
         stdscr: The standard screen object provided by curses.
         initial_color: A list [r, g, b] with the starting color.
@@ -86,6 +89,7 @@ def edit_color(stdscr, initial_color):
 def main(stdscr):
     """
     Initializes the main TUI and handles user input.
+
     Args:
         stdscr: The standard screen object provided by curses.
     """
@@ -97,27 +101,27 @@ def main(stdscr):
     # Check if the terminal supports colors
     if curses.has_colors():
         curses.start_color()
-
+    
     selected_color = [0, 255, 0]
     path = "/sys/devices/platform/asus-nb-wmi/leds/asus::kbd_backlight/kbd_rgb_mode"
-
+    
     modes = {"Static": "0", "Breathing": "1", "Color Cycle": "2"}
     speeds = {"Slow": "0", "Medium": "1", "Fast": "2"}
-
+    
     current_mode_idx = 1
     current_speed_idx = 1
-
+    
     # Define the sections the user can navigate through
     sections = ['mode', 'speed', 'color', 'submit']
     focused_section_idx = 0
-
+    
     while True:
         stdscr.clear()
-
+        
         stdscr.addstr(0, 2, "ASUS TUF Backlight Changer", curses.A_BOLD)
         stdscr.addstr(2, 2, "Use UP/DOWN arrows to change selection, TAB to switch sections.")
         stdscr.addstr(3, 2, "Press ENTER to select, and 'q' to quit.")
-
+        
         # --- Mode Section ---
         is_focused = sections[focused_section_idx] == 'mode'
         stdscr.addstr(5, 2, "Mode:", curses.A_UNDERLINE | (curses.A_BOLD if is_focused else 0))
